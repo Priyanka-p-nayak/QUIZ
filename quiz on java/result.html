@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="result-page">
+  <div class="container">
+    <h1>Your Results</h1>
+    <div id="result-summary"></div>
+    <button onclick="location.href='categories.html'">Choose Another Category</button>
+    <button onclick="location.href='index.html'">Back to Home</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+  // Fire confetti burst
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+
+  // Optional: Fire a second burst after a delay
+  setTimeout(() => {
+    confetti({
+      particleCount: 100,
+      spread: 100,
+      origin: { y: 0.4 }
+    });
+  }, 500);
+</script>
+  <script>
+    const result = JSON.parse(localStorage.getItem('quizResult'));
+    document.getElementById('result-summary').innerHTML = `
+      <p>Score: ${result.correct} / ${result.total}</p>
+    `;
+  </script>
+
+</body>
+</html>
+
+
+
